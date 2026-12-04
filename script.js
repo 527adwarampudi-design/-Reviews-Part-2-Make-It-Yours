@@ -109,7 +109,7 @@ async function sendReview(review) {
   }
   const reply = await response.json();
   if(reply.result !== "success") {
-    throw new Error(reply.message || "The sheet didnt save the review. Please try again later.");
+    throw new Error(reply.message || "The sheet did not save the review. Please try again later.");
   }
 
 }
