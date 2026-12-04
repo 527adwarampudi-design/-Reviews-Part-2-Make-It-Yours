@@ -1,0 +1,155 @@
+// =============================================================
+// 3.06 Reviews: Maple Street Bakery (STARTER)
+// We build this together. Type each step as we go.
+// =============================================================
+
+const API = "https://script.google.com/macros/s/AKfycbzznpnU0roH-oR4MdgHxU0VHCzl4AWqrL20xwIdYLMCTyvHaCCQB5Xa9V-rqfsRRCOM/exec";
+
+const form = document.getElementById("review-form");
+const submitButton = document.getElementById("submit-button");
+const message = document.getElementById("message");
+const reviewsBox = document.getElementById("reviews");
+const summary = document.getElementById("summary");
+
+
+// ---------------------------------------------------------------
+// Helpers (already done for you)
+// ---------------------------------------------------------------
+
+function clean(text) {
+  return String(text)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+
+function stars(rating) {
+  const count = Math.min(5, Math.max(0, Math.round(rating) || 0));
+  return "★".repeat(count) + "☆".repeat(5 - count);
+}
+
+function showMessage(text, type) {
+  message.textContent = text;
+  message.className = "message " + type;
+}
+
+
+// ---------------------------------------------------------------
+// STEP 1: GET the reviews
+// ---------------------------------------------------------------
+
+async function loadReviews() {
+  const response = await fetch(API);
+  if (!response.ok) {
+    throw new Error("HTTP " + response.status);
+  }
+  return await response.json();
+}
+
+
+// ---------------------------------------------------------------
+// STEP 2: show the reviews on the page
+// ---------------------------------------------------------------
+
+function showReviews(reviews) {
+  if (reviews.length === 0) {
+    summary.textContent = "";
+    reviewsBox.innerHTML = "<p>No reviews yet, please leave us one!</p>";
+    return;
+  }
+
+  let total = 0;
+  reviews.forEach(function(review) {
+    total = total + review.rating;
+  });
+
+  const average = (total / reviews.length).toFixed(1);
+  summary.textContent = average + " out of 5 | " + reviews.length + " reviews";
+
+  let html = "";
+  reviews.forEach(function(review) {
+    html += `
+      <article class="review">
+        <h3>${clean(review.name)}</h3>
+        <span class="stars" aria-label="${review.rating} out of 5 stars">
+          ${stars(review.rating)}
+        </span>
+        <p>${clean(review.comment)}</p>
+        <p class="date">${clean(review.date)}</p>
+      </article>
+    `;
+  });
+
+  reviewsBox.innerHTML = html;
+}
+
+async function startReviews() {
+  reviewsBox.innerHTML = "Loading Reviews...";
+  try {
+    const reviews = await loadReviews();
+    showReviews(reviews);
+  } catch(error) {
+    console.log(error);
+    reviewsBox.innerHTML = "<p>Sorry, we couldn't load the reviews. Please try again later.</p>";
+  }
+}
+
+// ---------------------------------------------------------------
+// STEP 3: POST one new review
+//   async function sendReview(review)
+// ---------------------------------------------------------------
+
+async function sendReview(review) {
+  const response = await fetch (API,{
+  method: "POST",
+  body: JSON.stringify(review),
+  });
+  if(!response.ok) {
+    throw new Error("HTTP " + response.status);
+  }
+  const reply = await response.json();
+  if(reply.result !== "success") {
+    throw new Error(reply.message || "The sheet didnt save the review. Please try again later.");
+  }
+
+}
+
+// ---------------------------------------------------------------
+// STEP 4: the form: check it, send it, then GET the list again
+//   async function postReview(event)
+// ---------------------------------------------------------------
+
+async function postReview(event) {
+  event.preventDefault();
+  const review = {
+    name: document.getElementById("name").value.trim(),
+    rating: document.getElementById('rating').value,
+    comment: document.getElementById("comment").value.trim(),
+  }
+  if(review.name === "" || review.comment === "") {
+    showMessage("Please fill in your name and comment.", "error");
+    return;
+  }
+  if(review.rating === 0) {
+     showMessage("Please select a rating.", "error");
+    return;
+}
+submitButton.disabled = true;
+showMessage("Sending your review...", "");
+try{
+  await sendReview(review);
+  showMessage("Thanks,!" + review.name + "! Your review is posted!", "success");
+  form.reset();
+  await startReviews();
+}catch(error) {
+  console.error(error);
+  showMessage("Sorry, we couldn't post your review. Please try again later.", "error");
+}
+
+submitButton.disabled = false;
+}
+// ---------------------------------------------------------------
+// Start it up (uncomment as we finish each step)
+// ---------------------------------------------------------------
+ startReviews();
+ form.addEventListener("submit", postReview);
