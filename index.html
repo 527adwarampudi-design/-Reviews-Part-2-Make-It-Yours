@@ -1,63 +1,358 @@
+
 <!doctype html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Maple Street Bakery · Reviews</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Juniper & Grain | Holiday Menu & Reviews</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
+
 <body>
 
-  <header class="hero">
-    <p class="kicker">Since 1987</p>
-    <h1>Maple Street Bakery</h1>
-    <p>Fresh bread, warm cookies, and a corner table with your name on it.</p>
-  </header>
+    <!-- HOLIDAY ANNOUNCEMENT -->
+    <div class="announcement-bar">
+        ✦ THE HOLIDAY SEASON IS HERE ✦
+        <span> Celebrate with our seasonal menu!</span>
+    </div>
 
-  <main class="layout">
 
-    <!-- The form: what we SEND with POST -->
-    <section class="panel" aria-labelledby="form-title">
-      <h2 id="form-title">Leave a review</h2>
+    <!-- HEADER -->
+    <header class="navbar">
 
-      <form id="review-form" novalidate>
-        <label for="name">Your name</label>
-        <input type="text" id="name" maxlength="40" autocomplete="given-name">
+        <div class="brand-lockup" aria-label="Juniper and Grain brand icon">
 
-        <label for="rating">Rating</label>
-        <select id="rating">
-          <option value="">Choose…</option>
-          <option value="5">★★★★★  5, Loved it</option>
-          <option value="4">★★★★  4, Really good</option>
-          <option value="3">★★★  3, It was OK</option>
-          <option value="2">★★  2, Not great</option>
-          <option value="1">★  1, Didn't like it</option>
-        </select>
+            <div class="brand-mark" aria-hidden="true">
+                <span>J</span>
+                <span>&</span>
+                <span>G</span>
+            </div>
 
-        <label for="comment">Your review</label>
-        <textarea id="comment" rows="4" maxlength="300"></textarea>
+            <div class="logo">Juniper & Grain</div>
 
-        <button type="submit" id="submit-button">Post review</button>
-      </form>
+        </div>
 
-      <p id="message" class="message" role="status"></p>
-    </section>
+        <nav aria-label="Main navigation">
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Our Menu</a></li>
+                <li><a href="#holiday">Holiday Specials</a></li>
+                <li><a href="#customer-reviews">Reviews</a></li>
+            </ul>
+        </nav>
 
-    <!-- The list: what we ASK for with GET -->
-    <section class="panel" aria-labelledby="reviews-title">
-      <h2 id="reviews-title">What people are saying</h2>
-      <p id="summary" class="summary"></p>
-      <div id="reviews" class="reviews"></div>
-    </section>
+    </header>
 
-  </main>
 
-  <footer>
-    <p>Maple Street Bakery · Web Design 3 · Made by Ashritha</p>
-  </footer>
+    <main id="home">
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    ✦ SEASONAL FLAVORS & COZY MOMENTS ✦
+                </p>
+
+                <h1>Welcome to Juniper & Grain</h1>
+
+                <p>
+                    Warm drinks, sweet treats, and a little holiday magic.
+                    Find your new favorite seasonal flavor with us.
+                </p>
+
+                <a href="#menu" class="btn">
+                    Explore Our Menu
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOLIDAY MENU SECTION -->
+        <section class="menu-section" id="menu">
+
+            <div class="section-heading">
+
+                <p class="eyebrow">MADE WITH A LITTLE EXTRA LOVE</p>
+
+                <h2>Our Holiday Menu</h2>
+
+                <p>
+                    Discover comforting drinks, freshly made pastries,
+                    and festive seasonal favorites.
+                </p>
+
+            </div>
+
+
+            <!-- MENU SEARCH -->
+            <div class="search-box" aria-label="Search menu items">
+
+                <span class="search-icon" aria-hidden="true">✦</span>
+
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Search coffee, pastries..."
+                    aria-label="Search menu items"
+                >
+
+            </div>
+
+
+            <!-- MENU CATEGORY FILTER BUTTONS -->
+            <nav id="filters" aria-label="Menu categories">
+                <!-- JavaScript automatically creates category buttons -->
+            </nav>
+
+
+            <!-- MENU STATUS -->
+            <p id="status" role="status"></p>
+
+
+            <!-- MENU ITEMS -->
+            <div
+                id="menuContainer"
+                class="menu-container"
+                aria-label="Holiday menu items"
+            >
+                <p>Loading menu...</p>
+            </div>
+
+        </section>
+
+
+        <!-- HOLIDAY SPECIALS -->
+        <section class="holiday-section" id="holiday">
+
+            <div class="holiday-decoration">
+                ✦ ❄ ✦
+            </div>
+
+            <p class="eyebrow">A LITTLE HOLIDAY MAGIC</p>
+
+            <h2>Something Special for the Season</h2>
+
+            <p>
+                Cozy up with our festive seasonal favorites,
+                made to bring a little extra warmth to your holidays.
+            </p>
+
+            <a href="#menu" class="btn">
+                Explore the Menu
+            </a>
+
+            <div class="holiday-decoration">
+                ❄ &nbsp; ✦ &nbsp; ❄
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CUSTOMER REVIEWS
+        ====================================== -->
+
+        <section class="reviews-section" id="customer-reviews">
+
+            <!-- REVIEWS HEADING -->
+            <div class="reviews-heading">
+
+                <p class="review-kicker">
+                    A NOTE FROM OUR CUSTOMERS
+                </p>
+
+                <h2>Good Food. Good Company.</h2>
+
+                <p>
+                    We love hearing about your visits to Juniper &amp; Grain.
+                </p>
+
+            </div>
+
+
+            <!-- REVIEW FORM AND CUSTOMER REVIEWS -->
+            <div class="layout">
+
+
+                <!-- LEFT SIDE: SUBMIT A REVIEW -->
+                <section class="panel" aria-labelledby="form-title">
+
+                    <h2 id="form-title">
+                        Share Your Experience
+                    </h2>
+
+                    <form id="review-form" novalidate>
+
+                        <!-- CUSTOMER NAME -->
+                        <label for="name">
+                            Your name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            maxlength="40"
+                            autocomplete="given-name"
+                            placeholder="Enter your name"
+                            required
+                        >
+
+
+                        <!-- STAR RATING -->
+                        <label for="rating">
+                            Your rating
+                        </label>
+
+                        <select id="rating" required>
+
+                            <option value="">
+                                Choose a rating...
+                            </option>
+
+                            <option value="5">
+                                ★★★★★ 5, Loved it
+                            </option>
+
+                            <option value="4">
+                                ★★★★ 4, Really good
+                            </option>
+
+                            <option value="3">
+                                ★★★ 3, It was OK
+                            </option>
+
+                            <option value="2">
+                                ★★ 2, Not great
+                            </option>
+
+                            <option value="1">
+                                ★ 1, Didn't like it
+                            </option>
+
+                        </select>
+
+
+                        <!-- CUSTOMER COMMENT -->
+                        <label for="comment">
+                            Your review
+                        </label>
+
+                        <textarea
+                            id="comment"
+                            rows="4"
+                            maxlength="300"
+                            placeholder="Share your experience..."
+                            required
+                        ></textarea>
+
+
+                        <!-- SUBMIT BUTTON -->
+                        <button
+                            type="submit"
+                            id="submit-button"
+                        >
+                            Post Review
+                        </button>
+
+                    </form>
+
+
+                    <!-- SUCCESS / ERROR MESSAGE -->
+                    <p
+                        id="message"
+                        class="message"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </section>
+
+
+
+                <!-- RIGHT SIDE: DISPLAY CUSTOMER REVIEWS -->
+                <section class="panel" aria-labelledby="reviews-title">
+
+                    <h2 id="reviews-title">
+                        What Our Customers Are Saying
+                    </h2>
+
+
+                    <!-- AVERAGE RATING -->
+                    <p id="summary" class="summary">
+                        Loading rating...
+                    </p>
+
+
+                    <!-- INDIVIDUAL REVIEW CARDS -->
+                    <div id="reviews" class="reviews">
+
+                        <p>Loading reviews...</p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-decoration">
+            ✦ &nbsp; ❄ &nbsp; ✦
+        </div>
+
+        <h2>Juniper & Grain</h2>
+
+        <p>
+            Made for cozy moments and memorable flavors.
+        </p>
+
+
+        <!-- FOOTER NAVIGATION -->
+        <div class="footer-links">
+
+            <a href="#home">Home</a>
+
+            <a href="#menu">Our Menu</a>
+
+            <a href="#holiday">Holiday Specials</a>
+
+            <a href="#customer-reviews">Reviews</a>
+
+        </div>
+
+
+        <!-- COPYRIGHT -->
+        <div class="footer-bottom">
+
+            <p>Juniper &amp; Grain · Web Design 3</p>
+
+            <p>
+                Made by Ashritha · Class project, not affiliated with a real business.
+            </p>
+
+            <p>© 2026 Juniper &amp; Grain</p>
+
+        </div>
+
+    </footer>
 
 </body>
 </html>

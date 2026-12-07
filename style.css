@@ -1,100 +1,975 @@
-/* 3.06 Reviews: Maple Street Bakery */
+
+/* =========================================
+   JUNIPER & GRAIN
+   Cozy Holiday Cafe Theme
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
 :root {
-  --brown: #4a2f22;
-  --maple: #c0632b;
-  --cream: #fbf6ee;
-  --line: #eadfce;
-  --ink: #2b2420;
+    --cream: #FAF7F0;
+    --light-cream: #F2EDE2;
+    --forest: #263F32;
+    --deep-green: #192D24;
+    --sage: #A5B49C;
+    --cranberry: #963E49;
+    --gold: #B99A62;
+    --brown: #655344;
+    --text: #302F29;
+    --white: #FFFFFF;
+
+    --heading-font: 'Playfair Display', serif;
+    --body-font: 'DM Sans', sans-serif;
 }
 
-* { box-sizing: border-box; }
+/* =========================================
+   GLOBAL STYLES
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
 
 body {
-  margin: 0;
-  font-family: "DM Sans", system-ui, sans-serif;
-  color: var(--ink);
-  background: var(--cream);
-  line-height: 1.5;
+    font-family: var(--body-font);
+    background-color: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
 }
+
+h1, h2, h3, h4 {
+    font-family: var(--heading-font);
+    color: var(--forest);
+    line-height: 1.2;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button, input, textarea, select {
+    font-family: var(--body-font);
+}
+
+/* =========================================
+   HOLIDAY ANNOUNCEMENT BAR
+========================================= */
+
+.announcement-bar {
+    background: var(--forest);
+    color: var(--cream);
+    text-align: center;
+    padding: 10px 15px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+.announcement-bar span {
+    color: #E5C98D;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.navbar {
+    background: rgba(250, 247, 240, 0.97);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #E9E0D2;
+}
+
+.logo {
+    font-family: var(--heading-font);
+    font-size: 29px;
+    font-weight: 600;
+    color: var(--forest);
+    letter-spacing: -1px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--forest);
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--cranberry);
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
 
 .hero {
-  background: var(--brown);
-  color: white;
-  text-align: center;
-  padding: 3rem 1rem 2.5rem;
-}
-.hero h1 { margin: .25rem 0; font-size: clamp(2rem, 5vw, 3rem); }
-.hero p { margin: 0; opacity: .9; }
-.kicker {
-  text-transform: uppercase;
-  letter-spacing: .15em;
-  font-size: .8rem;
-  color: #f3c9a8;
+    min-height: 590px;
+    background:
+        linear-gradient(
+            rgba(20, 37, 28, 0.42),
+            rgba(20, 37, 28, 0.42)
+        ),
+        url("images/holiday-cafe.jpg");
+
+    background-position: center;
+    background-size: cover;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+    color: white;
 }
 
-.layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  max-width: 1000px;
-  margin: 2rem auto;
-  padding: 0 1rem;
-}
-@media (min-width: 800px) {
-  .layout { grid-template-columns: 340px 1fr; align-items: start; }
+.hero-content {
+    max-width: 750px;
 }
 
-.panel {
-  background: white;
-  border-radius: 14px;
-  padding: 1.5rem;
-  box-shadow: 0 2px 10px rgba(74, 47, 34, .08);
+.hero h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    color: white;
+    margin-bottom: 20px;
 }
-.panel h2 { margin-top: 0; color: var(--brown); }
 
-#review-form { display: grid; gap: .35rem; }
-#review-form label { font-weight: 600; margin-top: .5rem; }
-input, select, textarea {
-  font: inherit;
-  padding: .6rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #fffdf9;
+.hero p {
+    font-size: 16px;
+    color: #F5EEE2;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
 }
-input:focus, select:focus, textarea:focus {
-  outline: 3px solid #f3c9a8;
-  border-color: var(--maple);
+
+.hero .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 12px;
+    color: #E5C98D;
+    margin-bottom: 18px;
 }
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn {
+    display: inline-block;
+    background: var(--cranberry);
+    color: white;
+    padding: 13px 30px;
+    border-radius: 3px;
+    border: none;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background: var(--forest);
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    background: var(--forest);
+}
+
+.btn-secondary:hover {
+    background: var(--cranberry);
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+section {
+    padding: 85px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading .eyebrow {
+    color: var(--cranberry);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: var(--brown);
+    font-size: 14px;
+}
+
+/* =========================================
+   ABOUT SECTION
+========================================= */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.about-content h2 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    color: var(--brown);
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   MENU SECTION
+========================================= */
+
+.menu-section {
+    background: var(--light-cream);
+}
+
+.menu-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.menu-controls button,
+.filter-btn {
+    border: 1px solid #CFC4B3;
+    background: transparent;
+    color: var(--forest);
+    padding: 10px 21px;
+    cursor: pointer;
+    border-radius: 30px;
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+
+.menu-controls button:hover,
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--forest);
+    color: white;
+    border-color: var(--forest);
+}
+
+#menuSearch {
+    display: block;
+    width: min(100%, 400px);
+    margin: 0 auto 35px;
+    padding: 14px 20px;
+    border: 1px solid #D9CEBD;
+    border-radius: 30px;
+    background: var(--cream);
+    outline: none;
+}
+
+#menuSearch:focus {
+    border-color: var(--forest);
+}
+
+#menuContainer {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.menu-card {
+    background: var(--cream);
+    border-radius: 7px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(43, 49, 38, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(43, 49, 38, 0.12);
+}
+
+.menu-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.menu-card-content {
+    padding: 23px;
+}
+
+.menu-card h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.menu-card p {
+    color: var(--brown);
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.menu-price {
+    font-weight: 700;
+    color: var(--cranberry);
+    font-size: 15px;
+}
+
+/* =========================================
+   HOLIDAY SPECIALS
+========================================= */
+
+.holiday-section {
+    background: var(--deep-green);
+    color: var(--cream);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.holiday-section h2 {
+    color: var(--cream);
+    font-size: 43px;
+    margin-bottom: 15px;
+}
+
+.holiday-section p {
+    color: #D9DDCF;
+    max-width: 600px;
+    margin: 0 auto 25px;
+}
+
+.holiday-section .eyebrow {
+    color: #D8BD83;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+.holiday-decoration {
+    color: #D8BD83;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   REVIEWS SECTION
+========================================= */
+
+.reviews-section {
+    background: var(--cream);
+}
+
+#reviewsContainer {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.review-card {
+    background: white;
+    padding: 28px;
+    border-radius: 6px;
+    border: 1px solid #EEE6D9;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.04);
+}
+
+.review-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.review-card p {
+    color: var(--brown);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.review-card p:nth-of-type(1) {
+    color: var(--gold);
+    font-size: 19px;
+    letter-spacing: 3px;
+}
+
+/* =========================================
+   REVIEW FORM
+========================================= */
+
+.review-form {
+    max-width: 600px;
+    margin: 55px auto 0;
+    padding: 35px;
+    background: var(--light-cream);
+    border-radius: 7px;
+}
+
+.review-form h3 {
+    font-size: 27px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.review-form input,
+.review-form textarea,
+.review-form select {
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 15px;
+    border: 1px solid #D9CEBD;
+    background: white;
+    border-radius: 4px;
+    outline: none;
+}
+
+.review-form input:focus,
+.review-form textarea:focus,
+.review-form select:focus {
+    border-color: var(--forest);
+}
+
+.review-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    background: var(--deep-green);
+    color: var(--cream);
+    text-align: center;
+    padding: 55px 20px 30px;
+}
+
+footer h2 {
+    color: var(--cream);
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #D4D6CA;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.footer-links a {
+    color: #E7D6B9;
+    font-size: 12px;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    margin-top: 30px;
+    padding-top: 20px;
+    font-size: 11px;
+}
+
+/* =========================================
+   HOLIDAY DECORATIONS
+========================================= */
+
+.snowflake {
+    color: #D8BD83;
+    font-size: 20px;
+    display: inline-block;
+    margin: 0 8px;
+}
+
+.holiday-tag {
+    display: inline-block;
+    background: var(--cranberry);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    #menuContainer,
+    #reviewsContainer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    section {
+        padding: 60px 6%;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    #menuContainer,
+    #reviewsContainer {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 450px;
+    }
+
+    .about-content h2 {
+        font-size: 32px;
+    }
+
+    .holiday-section h2 {
+        font-size: 32px;
+    }
+
+    .review-form {
+        padding: 22px;
+    }
+}
+
+/* ==========================================
+   JUNIPER & GRAIN - CUSTOMER REVIEWS
+========================================== */
+
+.reviews-section {
+    background-color: #f8f5ed;
+    padding: 75px 8%;
+    color: #263d32;
+}
+
+/* Reviews heading */
+
+.reviews-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.review-kicker {
+    color: #a47c45;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.reviews-heading h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 36px;
+    margin: 12px 0;
+    color: #20392e;
+}
+
+.reviews-heading > p:last-child {
+    color: #6c716a;
+    font-size: 15px;
+}
+
+/* Two-column layout */
+
+.reviews-section .layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.4fr;
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+/* White panels */
+
+.reviews-section .panel {
+    background-color: #ffffff;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(35, 55, 43, 0.08);
+}
+
+.reviews-section .panel h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 23px;
+    color: #263d32;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+/* Form labels */
+
+#review-form label {
+    display: block;
+    margin: 18px 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #34483c;
+}
+
+/* Form inputs */
+
+#review-form input,
+#review-form select,
+#review-form textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #deded3;
+    border-radius: 8px;
+    background-color: #fffefa;
+    color: #263d32;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#review-form textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+#review-form input:focus,
+#review-form select:focus,
+#review-form textarea:focus {
+    outline: none;
+    border-color: #a47c45;
+    box-shadow: 0 0 0 3px rgba(164, 124, 69, 0.12);
+}
+
+/* Submit button */
 
 #submit-button {
-  margin-top: 1rem;
-  background: var(--maple);
-  color: white;
-  border: 0;
-  border-radius: 8px;
-  padding: .75rem;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
+    display: block;
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: #315442;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
 }
-#submit-button:disabled { background: #a89a8f; cursor: wait; }
 
-.message { font-weight: 600; min-height: 1.5em; }
-.message.success { color: #2f6b3a; }
-.message.error { color: #b3261e; }
+#submit-button:hover {
+    background-color: #20392e;
+    transform: translateY(-2px);
+}
 
-.summary { margin-top: -.5rem; color: #6b5a4e; }
+#submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
 
-.reviews { display: grid; gap: 1rem; }
+/* Average rating */
+
+.summary {
+    color: #77766d;
+    font-size: 14px;
+    margin-top: -12px;
+    margin-bottom: 20px;
+}
+
+/* Customer review cards */
+
+.reviews {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
 .review {
-  border-left: 4px solid var(--maple);
-  background: #fffaf3;
-  border-radius: 0 10px 10px 0;
-  padding: .9rem 1.1rem;
+    background-color: #faf7f0;
+    border-left: 4px solid #a47c45;
+    border-radius: 0 8px 8px 0;
+    padding: 18px;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
-.review h3 { margin: 0; font-size: 1.05rem; }
-.stars { color: var(--maple); letter-spacing: .1em; }
-.review p { margin: .35rem 0 0; }
-.date { font-size: .85rem; color: #8a7a6e; }
 
-footer { text-align: center; padding: 2rem 1rem; color: #8a7a6e; }
+.review:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(35, 55, 43, 0.08);
+}
+
+.review h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    color: #263d32;
+    font-size: 17px;
+    margin: 0 0 5px;
+}
+
+/* Star ratings */
+
+.review .stars {
+    display: block;
+    color: #b47b38;
+    font-size: 17px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.review p {
+    color: #45483f;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 8px 0;
+}
+
+.review .date {
+    color: #85847b;
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+/* Submission messages */
+
+.message {
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.message.success {
+    color: #315f40;
+}
+
+.message.error {
+    color: #a33c32;
+}
+
+/* Responsive layout */
+
+@media (max-width: 750px) {
+
+    .reviews-section {
+        padding: 50px 6%;
+    }
+
+    .reviews-section .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .reviews-heading h2 {
+        font-size: 29px;
+    }
+
+    .reviews-section .panel {
+        padding: 22px;
+    }
+
+}
+
+/* ==========================================
+   JUNIPER & GRAIN - HOLIDAY MENU CARDS
+========================================== */
+
+/* Menu card grid */
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 10px;
+}
+
+/* Individual menu cards */
+
+.menu-card {
+    background: #fffdf7;
+    border: 1px solid #e8e0d1;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(32, 57, 46, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+/* Hover effect */
+
+.menu-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(32, 57, 46, 0.16);
+    border-color: #b99a68;
+}
+
+/* Menu card images */
+
+.menu-card img {
+    width: 100%;
+    height: 225px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.menu-card:hover img {
+    transform: scale(1.04);
+}
+
+/* Image wrapper effect */
+
+.menu-card {
+    isolation: isolate;
+}
+
+/* Card content */
+
+.menu-card-content {
+    padding: 21px;
+    text-align: left;
+}
+
+/* Menu item name */
+
+.menu-card-content h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 21px;
+    color: #263d32;
+    margin: 0 0 10px;
+    line-height: 1.3;
+}
+
+/* Menu description */
+
+.menu-card-content p {
+    font-family: "DM Sans", Arial, sans-serif;
+    color: #77746b;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 18px;
+}
+
+/* Menu price */
+
+.menu-price {
+    display: inline-block;
+    color: #9b593d;
+    font-size: 17px;
+    font-weight: 700;
+    border-top: 1px solid #e8e0d1;
+    padding-top: 12px;
+    width: 100%;
+}
+
+/* Subtle holiday accent */
+
+.menu-card::after {
+    content: "✦";
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    color: #fff6dc;
+    background: #315442;
+    border: 1px solid #c7a66a;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    z-index: 2;
+}
+
+/* Responsive cards */
+
+@media (max-width: 900px) {
+    .menu-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .menu-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 5px;
+    }
+
+    .menu-card img {
+        height: 220px;
+    }
+}
