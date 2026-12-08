@@ -210,6 +210,13 @@ const reviewsBox = document.getElementById("reviews");
 const summary = document.getElementById("summary");
 
 
+// BONUS FEATURE VARIABLES
+
+let allReviews = [];
+let selectedRating = "all";
+let sortOrder = "high-low";
+
+
 // ==========================================
 // 5. REVIEW HELPER FUNCTIONS
 // ==========================================
@@ -243,10 +250,83 @@ function showMessage(text, type) {
 
 
 // ==========================================
-// 6. GET REVIEWS FROM GOOGLE SHEETS
+// 6. BONUS: CREATE REVIEW CONTROLS
+// ==========================================
+
+function createReviewControls() {
+
+    if (!reviewsBox || document.getElementById("review-controls")) {
+        return;
+    }
+
+    const controls = document.createElement("div");
+
+    controls.id = "review-controls";
+    controls.className = "review-controls";
+
+    controls.innerHTML = `
+        <div class="review-control">
+
+            <label for="rating-filter">
+                Filter by Rating
+            </label>
+
+            <select id="rating-filter">
+                <option value="all">All Ratings</option>
+                <option value="5">★★★★★ 5 Stars</option>
+                <option value="4">★★★★ 4 Stars</option>
+                <option value="3">★★★ 3 Stars</option>
+                <option value="2">★★ 2 Stars</option>
+                <option value="1">★ 1 Star</option>
+            </select>
+
+        </div>
+
+        <div class="review-control">
+
+            <label for="review-sort">
+                Sort Reviews
+            </label>
+
+            <select id="review-sort">
+                <option value="high-low">
+                    Highest Rated First
+                </option>
+
+                <option value="low-high">
+                    Lowest Rated First
+                </option>
+            </select>
+
+        </div>
+    `;
+
+    reviewsBox.parentElement.insertBefore(controls, reviewsBox);
+
+    document.getElementById("rating-filter").addEventListener("change", function() {
+
+        selectedRating = this.value;
+
+        displayFilteredReviews();
+
+    });
+
+    document.getElementById("review-sort").addEventListener("change", function() {
+
+        sortOrder = this.value;
+
+        displayFilteredReviews();
+
+    });
+}
+
+
+// ==========================================
+// 7. GET REVIEWS FROM GOOGLE SHEETS
 // ==========================================
 
 async function loadReviews() {
+
     const response = await fetch(REVIEWS_API);
 
     if (!response.ok) {
@@ -258,13 +338,17 @@ async function loadReviews() {
 
 
 // ==========================================
-// 7. DISPLAY CUSTOMER REVIEWS
+// 8. DISPLAY CUSTOMER REVIEWS
 // ==========================================
 
 function showReviews(reviews) {
+
     if (!reviewsBox || !summary) return;
 
-    if (!Array.isArray(reviews) || reviews.length === 0) {
+    allReviews = Array.isArray(reviews) ? reviews : [];
+
+    if (allReviews.length === 0) {
+
         summary.textContent = "";
 
         reviewsBox.innerHTML =
@@ -275,23 +359,81 @@ function showReviews(reviews) {
 
     // Calculate average rating
 
-    const total = reviews.reduce(
+    const total = allReviews.reduce(
         (sum, review) => sum + (Number(review.rating) || 0),
         0
     );
 
-    const average = (total / reviews.length).toFixed(1);
+    const average = (total / allReviews.length).toFixed(1);
 
     summary.textContent =
-        average + " out of 5 | " + reviews.length + " reviews";
+        average + " out of 5 | " + allReviews.length + " reviews";
 
-    // Display each review
+    // Create filter and sort controls
+
+    createReviewControls();
+
+    // Display reviews
+
+    displayFilteredReviews();
+}
+
+
+// ==========================================
+// 9. BONUS: FILTER AND SORT REVIEWS
+// ==========================================
+
+function displayFilteredReviews() {
+
+    if (!reviewsBox) return;
+
+    let filteredReviews = [...allReviews];
+
+    // Filter by star rating
+
+    if (selectedRating !== "all") {
+
+        filteredReviews = filteredReviews.filter(review =>
+            Math.round(Number(review.rating)) === Number(selectedRating)
+        );
+
+    }
+
+    // Sort by rating
+
+    if (sortOrder === "high-low") {
+
+        filteredReviews.sort((a, b) =>
+            Number(b.rating) - Number(a.rating)
+        );
+
+    } else if (sortOrder === "low-high") {
+
+        filteredReviews.sort((a, b) =>
+            Number(a.rating) - Number(b.rating)
+        );
+
+    }
+
+    // Check if reviews match the filter
+
+    if (filteredReviews.length === 0) {
+
+        reviewsBox.innerHTML =
+            "<p class='no-reviews'>No reviews match this rating. Try another filter!</p>";
+
+        return;
+    }
+
+    // Create review cards
 
     let html = "";
 
-    reviews.forEach(review => {
+    filteredReviews.forEach(review => {
+
         html += `
             <article class="review">
+
                 <h3>${clean(review.name)}</h3>
 
                 <span class="stars"
@@ -302,8 +444,10 @@ function showReviews(reviews) {
                 <p>${clean(review.comment)}</p>
 
                 <p class="date">${clean(review.date || "")}</p>
+
             </article>
         `;
+
     });
 
     reviewsBox.innerHTML = html;
@@ -311,32 +455,38 @@ function showReviews(reviews) {
 
 
 // ==========================================
-// 8. START AND LOAD REVIEWS
+// 10. START AND LOAD REVIEWS
 // ==========================================
 
 async function startReviews() {
+
     if (!reviewsBox) return;
 
     reviewsBox.innerHTML = "<p>Loading reviews...</p>";
 
     try {
+
         const reviews = await loadReviews();
+
         showReviews(reviews);
 
     } catch (error) {
+
         console.error("Error loading reviews:", error);
 
         reviewsBox.innerHTML =
             "<p>Sorry, we couldn't load the reviews. Please try again later.</p>";
+
     }
 }
 
 
 // ==========================================
-// 9. POST NEW CUSTOMER REVIEW
+// 11. POST NEW CUSTOMER REVIEW
 // ==========================================
 
 async function sendReview(review) {
+
     const response = await fetch(REVIEWS_API, {
         method: "POST",
         body: JSON.stringify(review)
@@ -349,19 +499,22 @@ async function sendReview(review) {
     const reply = await response.json();
 
     if (reply.result !== "success") {
+
         throw new Error(
             reply.message ||
             "The sheet didn't save the review. Please try again later."
         );
+
     }
 }
 
 
 // ==========================================
-// 10. HANDLE REVIEW FORM SUBMISSION
+// 12. HANDLE REVIEW FORM SUBMISSION
 // ==========================================
 
 async function postReview(event) {
+
     event.preventDefault();
 
     if (!form || !submitButton) return;
@@ -377,21 +530,33 @@ async function postReview(event) {
     // Check required fields
 
     if (review.name === "" || review.comment === "") {
-        showMessage("Please fill in your name and comment.", "error");
+
+        showMessage(
+            "Please fill in your name and comment.",
+            "error"
+        );
+
         return;
     }
 
     if (review.rating === "") {
-        showMessage("Please select a rating.", "error");
+
+        showMessage(
+            "Please select a rating.",
+            "error"
+        );
+
         return;
     }
 
     // Disable button while submitting
 
     submitButton.disabled = true;
+
     showMessage("Sending your review...", "");
 
     try {
+
         // Send review to Google Sheets
 
         await sendReview(review);
@@ -410,6 +575,7 @@ async function postReview(event) {
         await startReviews();
 
     } catch (error) {
+
         console.error("Error submitting review:", error);
 
         showMessage(
@@ -418,15 +584,17 @@ async function postReview(event) {
         );
 
     } finally {
+
         // Enable button again
 
         submitButton.disabled = false;
+
     }
 }
 
 
 // ==========================================
-// 11. INITIALIZE WEBSITE
+// 13. INITIALIZE WEBSITE
 // ==========================================
 
 document.addEventListener("DOMContentLoaded", function() {
@@ -440,19 +608,25 @@ document.addEventListener("DOMContentLoaded", function() {
     const searchInput = document.getElementById("search-input");
 
     if (searchInput) {
+
         searchInput.addEventListener("input", searchMenu);
+
     }
 
     // Load customer reviews
 
     if (reviewsBox) {
+
         startReviews();
+
     }
 
     // Connect review form
 
     if (form) {
+
         form.addEventListener("submit", postReview);
+
     }
 
 });

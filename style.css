@@ -134,7 +134,7 @@ button, input, textarea, select {
             rgba(20, 37, 28, 0.42),
             rgba(20, 37, 28, 0.42)
         ),
-        url("images/holiday-cafe.jpg");
+        url("img/holiday-cafe.png");
 
     background-position: center;
     background-size: cover;
@@ -972,4 +972,127 @@ footer p {
     .menu-card img {
         height: 220px;
     }
+}
+
+#filters button {
+    appearance: none;
+    border: 1px solid #d8cdbb;
+    border-radius: 30px;
+    background: #fffdf8;
+    color: #59664e;
+    padding: 10px 23px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#filters button.active {
+    background: #263f32;
+    color: white;
+    border-color: #263f32;
+}
+
+/* CENTER MENU SEARCH AND FILTERS */
+
+.menu-tools {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 30px auto 40px;
+    text-align: center;
+}
+
+.search-box {
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+#filters {
+    display: flex;
+    justify-content: center !important;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+    margin: 0 auto;
+    gap: 10px;
+}
+
+#status {
+    text-align: center;
+}
+
+/* ==========================================
+   BONUS FEATURE: REVIEW FILTER & SORT
+========================================== */
+
+.review-controls {
+    display: flex;
+    justify-content: flex-end;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding: 18px;
+    background: #f5f1e8;
+    border: 1px solid #e8e0d1;
+    border-radius: 10px;
+}
+
+.review-control {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.review-control label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #263f32;
+    letter-spacing: 0.5px;
+}
+
+.review-control select {
+    min-width: 190px;
+    padding: 11px 14px;
+    border: 1px solid #d8cdbb;
+    border-radius: 7px;
+    background: #fffdf8;
+    color: #263f32;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.review-control select:focus {
+    border-color: #a47c45;
+}
+
+.review-control select:hover {
+    border-color: #a47c45;
+}
+
+.no-reviews {
+    text-align: center;
+    color: #77746b;
+    padding: 30px 15px;
+    background: #faf7f0;
+    border-radius: 8px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    .review-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .review-control select {
+        width: 100%;
+    }
+
 }
